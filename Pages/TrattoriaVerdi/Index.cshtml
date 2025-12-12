@@ -1,0 +1,113 @@
+@page
+@model Final_Project.Pages_TrattoriaVerdi.IndexModel
+
+@{
+    ViewData["Title"] = "Trattoria Verdi Menu";
+}
+
+<h1>Trattoria Verdi Menu</h1>
+
+<p>
+    <a asp-page="./CreateReview" class="btn btn-success">Create New</a>
+</p>
+
+@foreach (var item in Model.MenuItem)
+{
+    double reviewAvg = (item.Reviews != null && item.Reviews.Any())
+        ? item.Reviews.Average(r => r.Score)
+        : 0.0;
+
+    int reviewCnt = item.Reviews?.Count ?? 0;
+
+    <div class="row align-items-start">
+        <div class="col-2">
+            <img src="@item.ImageURL" class="img-fluid" />
+        </div>
+
+        <div class="col-10">
+            <h3>@item.Name</h3>
+
+            <p class="mb-1">
+                <span>@String.Format("{0:F1}", reviewAvg)</span>
+
+                @for (var i = 1; i <= 5; i++)
+                {
+                    if (reviewAvg >= i)
+                    {
+                        <i class="bi bi-star-fill" style="color: gold;"></i>
+                    }
+                    else if (reviewAvg > i - 1 && reviewAvg < i)
+                    {
+                        <i class="bi bi-star-half" style="color: gold;"></i>
+                    }
+                    else
+                    {
+                        <i class="bi bi-star"></i>
+                    }
+                }
+
+                <span class="ms-2">@reviewCnt reviews</span>
+            </p>
+
+            <p class="text-muted mb-1">@item.Category</p>
+            <p class="fs-5 mb-1">@item.Description</p>
+            <p class="fw-bold">$@item.Price</p>
+
+
+            <button class="btn btn-primary"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="@("#reviews" + item.MenuItemID)">
+                Show Reviews
+            </button>
+
+            <div class="collapse mt-2" id="@("reviews" + item.MenuItemID)">
+                @if (reviewCnt == 0)
+                {
+                    <p class="p-2">No reviews yet.</p>
+                }
+                else
+                {
+                    foreach (var r in item.Reviews!)
+                    {
+                        <p class="p-2 mb-0">
+                            @r.ReviewText
+                            <strong> Score: @r.Score / 5</strong>
+                        </p>
+                        <hr class="my-0" />
+                    }
+                }
+            </div>
+        </div>
+    </div>
+
+    <hr class="my-4" />
+}
+
+@{
+    var prevDisabled = Model.PageNum <= 1 ? "disabled" : "";
+    var nextDisabled = Model.PageNum >= Model.TotalPages ? "disabled" : "";
+}
+
+<nav aria-label="Page navigation">
+    <ul class="pagination">
+        <li class="page-item @prevDisabled">
+            <a class="page-link"
+               asp-page="./Index"
+               asp-route-CurrentSort="@Model.CurrentSort"
+               asp-route-CurrentSearch="@Model.CurrentSearch"
+               asp-route-PageNum="@(Model.PageNum - 1)">
+                Previous
+            </a>
+        </li>
+        <li class="page-item @nextDisabled">
+            <a class="page-link"
+               asp-page="./Index"
+               asp-route-CurrentSort="@Model.CurrentSort"
+               asp-route-CurrentSearch="@Model.CurrentSearch"
+               asp-route-PageNum="@(Model.PageNum + 1)">
+                Next
+            </a>
+        </li>
+    </ul>
+</nav>

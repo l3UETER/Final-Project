@@ -1,0 +1,98 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+</div>
+@{
+    ViewData["Title"] = "Home page";
+}
+<div id="carouselExample" class="carousel slide" >
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img src="img/family1.webp" class="d-block w-100" alt="...">
+            <div class="carousel-caption d-none d-md-block" style="text-shadow: 2px 2px 2px black">
+                <h5>Family Fun</h5>
+                <p class="fs-4">Excelent dinning rooted in excellence.</p>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="img/family2.jpg" class="d-block w-100" alt="...">
+            <div class="carousel-caption d-none d-md-block" style="text-shadow: 2px 2px 2px black">
+                <h5>Because We Care.</h5>
+                <p class="fs-4">About elevating your dinning experience.</p>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="img/family3.jpg" class="d-block w-100" alt="...">
+            <div class="carousel-caption d-none d-md-block" style="text-shadow: 2px 2px 2px black" >
+                <h5 class="text-start">Flavor Unleashed.</h5>
+                <p class="fs-4 text-start">Bursting with new flavor with every bite.</p>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="img/family4.jpg" class="d-block w-100" alt="...">
+            <div class="carousel-caption d-none d-md-block" style="text-shadow: 2px 2px 2px black" >
+                <h5 class="text-end">Best Atmosphere</h5>
+                <p class="fs-4 text-end">Embrace the ambiance.</p>
+            </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+     <div class="carousel-indicators">
+      <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="1" aria-label="Slide 2"></button>
+      <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="3" aria-label="Slide 4"></button>
+    </div>
+</div>
+<div class="container mt-5">
+    <hr class="my-4">
+    <div class="row align-items-center g-4">
+        <div class="col-12 col-lg-7">
+            <h3>Iron Skillet Grill. <span class="text-secondary">The Place That Knows You.</span></h3>
+            <p class="fs-5">Iron Skillet Grill is a down-home American restaurant serving classic comfort food made fresh every day. Known for hearty portions, grilled favorites, and homestyle sides, it offers a casual atmosphere where familiar flavors and reliable quality take center stage.</p>
+            <a href="/IronSkilletGrill/Index" class="btn btn-lg btn-danger">Iron Skillet Grill Menu</a>
+        </div>
+        <div class="col-12 col-lg-5">
+            <img src="img/irondown.jpg" class="img-fluid rounded" alt="Iron Skillet Grill">
+        </div> 
+    </div> 
+</div>
+
+<div class="container mt-5">
+    <hr class="my-4">
+    <div class="row align-items-center g-4">
+        <div class="col-12 col-lg-5">
+            <img src="img/mexicandown.jpg" class="img-fluid rounded" alt="La Luna Cantina">
+        </div> 
+        <div class="col-12 col-lg-7">
+            <h3>La Luna Cantina <span class="text-secondary">Your Cravings, Our Business.</span></h3>
+            <p class="fs-5">La Luna Cantina brings bold Mexican flavors to the table with a menu inspired by traditional recipes and vibrant ingredients. From sizzling fajitas to freshly made salsas, the cantina delivers a lively dining experience rooted in authenticity and warmth.</p>
+            <a href="/LaLunaCantina/Index" class="btn btn-lg btn-danger">La Luna Cantina Menu</a>
+        </div>
+    </div> 
+</div>
+
+<div class="container mt-5">
+    <hr class="my-4">
+    <div class="row align-items-center g-4">
+        <div class="col-12 col-lg-7">
+            <h3>Trattoria Verdi <span class="text-secondary">It'll Blow Your Mind.</span></h3>
+            <p class="fs-5">Trattoria Verdi is an Italian kitchen focused on timeless pasta dishes, rich sauces, and simple, high-quality ingredients. With a welcoming atmosphere and classic recipes, it captures the feel of a neighborhood trattoria where every meal is meant to be enjoyed slowly.</p>
+            <a href="/TrattoriaVerdi/Index" class="btn btn-lg btn-danger">Trattoria Verdi Menu</a>
+        </div>
+        <div class="col-12 col-lg-5">
+            <img src="img/itallydown.jpg" class="img-fluid rounded" alt="Trattoria Verdi">
+        </div> 
+    </div> 
+</div>
